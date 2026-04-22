@@ -1,0 +1,383 @@
+:root {
+    --bg-color: #F8F9FB;
+    --card-bg: #FFFFFF;
+    --text-primary: #1F2937;
+    --text-secondary: #6B7280;
+    --border-color: #E5E7EB;
+
+    --success-color: #10B981;
+    --warning-color: #F59E0B;
+    --danger-color: #EF4444;
+
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1024px;
+    /* Laptop width */
+    margin: 0 auto;
+}
+
+.dashboard-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 48px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    position: relative;
+    /* For absolute positioning of header within card */
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 16px;
+}
+
+.header-left {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2563EB;
+    /* Attractive Blue */
+    text-transform: uppercase;
+    flex: 1;
+}
+
+.header-center {
+    font-size: 32px;
+    font-weight: 800;
+    color: #2563EB;
+    /* Attractive Blue */
+    text-transform: uppercase;
+    text-align: center;
+    flex: 2;
+}
+
+.header-right {
+    font-size: 24px;
+    font-weight: 700;
+    color: #4F46E5;
+    /* Brand color */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex: 1;
+    text-align: right;
+}
+
+/* Process List */
+.process-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.process-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background-color: #FAFAFA;
+}
+
+.process-item:last-child {
+    border-bottom: 1px solid var(--border-color);
+    /* Restore border for grid items */
+    padding-bottom: 24px;
+    /* Restore padding */
+}
+
+/* For laptop layout, remove the list border-bottom style from mobile version */
+.process-item {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.process-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+/* Status Indicators */
+.status-group {
+    display: flex;
+    gap: 16px;
+}
+
+.status-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #bdbdbd;
+    /* Distinct grey for inactive */
+    opacity: 0.6;
+}
+
+.status-indicator:hover {
+    transform: translateY(-2px);
+    opacity: 1;
+}
+
+.circle {
+    width: 24px;
+    /* Slightly larger for visibility */
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    background-color: transparent;
+    transition: all 0.2s ease;
+}
+
+/* Active States */
+.status-indicator.active {
+    opacity: 1;
+}
+
+/* Specific Colors only when Active or Hovered */
+.status-indicator.status-ok:hover,
+.status-indicator.status-ok.active {
+    color: var(--success-color);
+}
+
+.status-indicator.status-medium:hover,
+.status-indicator.status-medium.active {
+    color: var(--warning-color);
+}
+
+.status-indicator.status-not-ok:hover,
+.status-indicator.status-not-ok.active {
+    color: var(--danger-color);
+}
+
+/* Fill circle on active */
+.status-indicator.active .circle {
+    background-color: currentColor;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    /* Soft glow */
+}
+
+/* Apply some default active states for visual mock */
+.process-item:nth-child(1) .status-ok.active {
+    opacity: 1;
+    color: var(--success-color);
+}
+
+.process-item:nth-child(1) .status-ok.active .circle {
+    background-color: var(--success-color);
+}
+
+.process-item:nth-child(2) .status-ok.active {
+    opacity: 1;
+    color: var(--success-color);
+}
+
+.process-item:nth-child(2) .status-ok.active .circle {
+    background-color: var(--success-color);
+}
+
+.process-item:nth-child(3) .status-medium.active {
+    opacity: 1;
+    color: var(--warning-color);
+}
+
+.process-item:nth-child(3) .status-medium.active .circle {
+    background-color: var(--warning-color);
+}
+
+.process-item:nth-child(4) .status-ok.active {
+    opacity: 1;
+    color: var(--success-color);
+}
+
+.process-item:nth-child(4) .status-ok.active .circle {
+    background-color: var(--success-color);
+}
+
+
+.label {
+    font-size: 10px;
+    font-weight: 500;
+    color: inherit;
+    /* Inherit grey or color */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Large Screen / TV Optimization */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1600px;
+        /* Much wider for TV */
+    }
+
+    .dashboard-card {
+        padding: 40px 60px;
+        /* Reduced vertical padding */
+        gap: 32px;
+        /* Reduced gap from 64px */
+        border-radius: 40px;
+        height: 100%;
+        /* Ensure it fits */
+        justify-content: space-between;
+        /* Distribute space */
+    }
+
+    .header-left,
+    .header-right {
+        font-size: 32px;
+    }
+
+    .header-center {
+        font-size: 48px;
+        /* Prominent title */
+    }
+
+    .process-item {
+        padding: 24px 40px;
+        /* Reduced vertical padding */
+        border-radius: 24px;
+    }
+
+    .process-title {
+        font-size: 32px;
+        /* Larger title */
+    }
+
+    .status-indicator {
+        gap: 16px;
+        /* More spacing */
+    }
+
+    .circle {
+        width: 56px;
+        /* Big indicators */
+        height: 56px;
+        border-width: 5px;
+        /* Thicker border */
+    }
+
+    .label {
+        font-size: 16px;
+        /* Readable labels */
+    }
+
+    .legend-title {
+        font-size: 24px;
+    }
+
+    .legend-box {
+        padding: 32px;
+    }
+
+    .placeholder-text {
+        font-size: 20px;
+        text-align: center;
+        /* Centered as per request might look better, but requested 'centered or left-aligned', doing centered for TV */
+    }
+
+    .status-badge {
+        font-size: 18px;
+        padding: 12px 32px;
+    }
+}
+
+/* Legend Section */
+.legend-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.legend-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.legend-box {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    background-color: #FAFAFA;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Center the text inside the box */
+}
+
+.placeholder-text {
+    font-size: 32px;
+    /* Grande/Large */
+    color: var(--danger-color);
+    font-weight: 700;
+    font-style: normal;
+    width: 100%;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* Footer */
+.app-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.status-badge {
+    background-color: #EEF2FF;
+    color: #4F46E5;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+.nav-labels {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.separator {
+    color: var(--border-color);
+}

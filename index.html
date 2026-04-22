@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OK Démarrage Status</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Dashboard Card -->
+        <main class="dashboard-card">
+
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">Opex</div>
+                <div class="header-center">OK Démarage Status</div>
+                <div class="header-right">LEONI</div>
+            </header>
+
+            <!-- Process Sections -->
+            <div class="process-list">
+                <!-- Assembly -->
+                <div class="process-item">
+                    <h2 class="process-title">Assembly</h2>
+                    <div class="status-group">
+                        <div class="status-indicator status-ok active" title="OK">
+                            <div class="circle"></div>
+                            <span class="label">OK</span>
+                        </div>
+                        <div class="status-indicator status-medium" title="Medium">
+                            <div class="circle"></div>
+                            <span class="label">Medium</span>
+                        </div>
+                        <div class="status-indicator status-not-ok" title="Not OK">
+                            <div class="circle"></div>
+                            <span class="label">Not OK</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PTA -->
+                <div class="process-item">
+                    <h2 class="process-title">PTA</h2>
+                    <div class="status-group">
+                        <div class="status-indicator status-ok active">
+                            <div class="circle"></div>
+                            <span class="label">OK</span>
+                        </div>
+                        <div class="status-indicator status-medium">
+                            <div class="circle"></div>
+                            <span class="label">Medium</span>
+                        </div>
+                        <div class="status-indicator status-not-ok">
+                            <div class="circle"></div>
+                            <span class="label">Not OK</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOL -->
+                <div class="process-item">
+                    <h2 class="process-title">BOL</h2>
+                    <div class="status-group">
+                        <div class="status-indicator status-ok">
+                            <div class="circle"></div>
+                            <span class="label">OK</span>
+                        </div>
+                        <div class="status-indicator status-medium active">
+                            <div class="circle"></div>
+                            <span class="label">Medium</span>
+                        </div>
+                        <div class="status-indicator status-not-ok">
+                            <div class="circle"></div>
+                            <span class="label">Not OK</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Packaging -->
+                <div class="process-item">
+                    <h2 class="process-title">Packaging</h2>
+                    <div class="status-group">
+                        <div class="status-indicator status-ok active">
+                            <div class="circle"></div>
+                            <span class="label">OK</span>
+                        </div>
+                        <div class="status-indicator status-medium">
+                            <div class="circle"></div>
+                            <span class="label">Medium</span>
+                        </div>
+                        <div class="status-indicator status-not-ok">
+                            <div class="circle"></div>
+                            <span class="label">Not OK</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message Qualité -->
+            <div class="legend-section">
+                <h3 class="legend-title">Message Qualité</h3>
+                <div class="legend-box">
+                    <p class="placeholder-text">Interdiction de retouche dans les postes de travail</p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="app-footer">
+                <div class="status-badge">OK Démarrage Status</div>
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>
